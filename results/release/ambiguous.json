@@ -1,0 +1,246 @@
+{
+  "verdict": "UNKNOWN",
+  "contract": {
+    "streams": {
+      "1": 50000
+    },
+    "max_increase_us": 2000
+  },
+  "baseline_sha256": "a8062fbd2df81b342a8ee7445326ebe50a00cfb4ad7f69d4b14886bf9ce376ba",
+  "current_sha256": "c15c8413f94dc6721815a7a9728fcdd68e7d47301e95dc29110ae011a0938ade",
+  "issues": [],
+  "cases": [
+    {
+      "stream": 1,
+      "request": 1,
+      "sample": null,
+      "baseline_age_us": 597.49,
+      "age_us": null,
+      "delta_us": null,
+      "verdict": "UNKNOWN",
+      "reasons": [
+        "Sample lineage changed",
+        "current \u2014 Missing sample",
+        "current \u2014 Duplicate send",
+        "current \u2014 Conflicting sample IDs"
+      ],
+      "evidence": {
+        "sample": [],
+        "send": [
+          {
+            "line": 5,
+            "tick": "126659326758671",
+            "cpu": null
+          },
+          {
+            "line": 6,
+            "tick": "126659326758671",
+            "cpu": null
+          }
+        ],
+        "receive": [
+          {
+            "line": 7,
+            "tick": "126659326786924",
+            "cpu": null
+          }
+        ],
+        "reply": [
+          {
+            "line": 8,
+            "tick": "126659327030030",
+            "cpu": null
+          }
+        ],
+        "returned": [
+          {
+            "line": 9,
+            "tick": "126659327051530",
+            "cpu": null
+          }
+        ],
+        "use": [
+          {
+            "line": 10,
+            "tick": "126659333116364",
+            "cpu": null
+          }
+        ]
+      },
+      "intervals_us": null,
+      "baseline_evidence": {
+        "sample": [
+          {
+            "line": 3,
+            "tick": "126659136569356",
+            "cpu": null
+          }
+        ],
+        "published": [
+          {
+            "line": 4,
+            "tick": "126659136569757",
+            "cpu": null
+          }
+        ],
+        "send": [
+          {
+            "line": 5,
+            "tick": "126659136876963",
+            "cpu": null
+          }
+        ],
+        "receive": [
+          {
+            "line": 6,
+            "tick": "126659136897141",
+            "cpu": null
+          }
+        ],
+        "reply": [
+          {
+            "line": 7,
+            "tick": "126659137150305",
+            "cpu": null
+          }
+        ],
+        "returned": [
+          {
+            "line": 8,
+            "tick": "126659137166285",
+            "cpu": null
+          }
+        ],
+        "use": [
+          {
+            "line": 9,
+            "tick": "126659137166846",
+            "cpu": null
+          }
+        ]
+      },
+      "kernel_context": null
+    },
+    {
+      "stream": 1,
+      "request": 2,
+      "sample": 2,
+      "baseline_age_us": 693.59,
+      "age_us": 6761.399,
+      "delta_us": 6067.809,
+      "verdict": "FAIL",
+      "reasons": [
+        "Paired age increase exceeded"
+      ],
+      "evidence": {
+        "sample": [
+          {
+            "line": 11,
+            "tick": "126659333119880",
+            "cpu": null
+          }
+        ],
+        "published": [
+          {
+            "line": 12,
+            "tick": "126659333120301",
+            "cpu": null
+          }
+        ],
+        "send": [
+          {
+            "line": 13,
+            "tick": "126659333449217",
+            "cpu": null
+          }
+        ],
+        "receive": [
+          {
+            "line": 14,
+            "tick": "126659333468694",
+            "cpu": null
+          }
+        ],
+        "reply": [
+          {
+            "line": 15,
+            "tick": "126659333805735",
+            "cpu": null
+          }
+        ],
+        "returned": [
+          {
+            "line": 16,
+            "tick": "126659333819581",
+            "cpu": null
+          }
+        ],
+        "use": [
+          {
+            "line": 17,
+            "tick": "126659339881279",
+            "cpu": null
+          }
+        ]
+      },
+      "intervals_us": {
+        "Producer": 0.421,
+        "Cache": 328.916,
+        "IPC call": 370.364,
+        "Consumer": 6061.698
+      },
+      "baseline_evidence": {
+        "sample": [
+          {
+            "line": 10,
+            "tick": "126659137167888",
+            "cpu": null
+          }
+        ],
+        "published": [
+          {
+            "line": 11,
+            "tick": "126659137168229",
+            "cpu": null
+          }
+        ],
+        "send": [
+          {
+            "line": 12,
+            "tick": "126659137498327",
+            "cpu": null
+          }
+        ],
+        "receive": [
+          {
+            "line": 13,
+            "tick": "126659137515018",
+            "cpu": null
+          }
+        ],
+        "reply": [
+          {
+            "line": 14,
+            "tick": "126659137850918",
+            "cpu": null
+          }
+        ],
+        "returned": [
+          {
+            "line": 15,
+            "tick": "126659137860816",
+            "cpu": null
+          }
+        ],
+        "use": [
+          {
+            "line": 16,
+            "tick": "126659137861478",
+            "cpu": null
+          }
+        ]
+      },
+      "kernel_context": null
+    }
+  ]
+}

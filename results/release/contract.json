@@ -1,0 +1,6 @@
+{
+  "streams": {
+    "1": 50000
+  },
+  "max_increase_us": 2000
+}

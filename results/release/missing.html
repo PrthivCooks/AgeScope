@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgeScope · Freshness report</title>
+<style>[hidden] {
+  display: none!important;
+}
+:root {
+  --ink: #172a2c;
+  --muted: #53676b;
+  --line: #cdd8d6;
+  --paper: #f3f6f3;
+  --mint: #a7edbb;
+  --teal: #115e51;
+  --rust: #9b401e;
+  --orange: #ffaf82;
+  --navy: #122f33;
+  --white: #fff;
+  --mono: "IBM Plex Mono",ui-monospace,monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.5 Inter,"Lato",system-ui,sans-serif;
+}
+main,header>div {
+  max-width: 1400px;
+  padding: 0 clamp(16px,4vw,64px);
+  margin: auto;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+header>div,.flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  padding: 12px 0;
+}
+.glyph {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+  padding: 4px 6px;
+  background: #193e38;
+  border-radius: 5px;
+}
+.glyph i {
+  width: 3px;
+  background: var(--mint);
+  height: 7px;
+}
+.glyph i:nth-child(2) {
+  height: 17px;
+}
+.glyph i:last-child {
+  height: 11px;
+}
+.minor,small {
+  color: var(--muted);
+}
+.context {
+  font-size: 13px;
+}
+.intro {
+  padding: 28px 0 17px;
+  align-items: flex-end;
+}
+h1,h2,h3,p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(32px,4vw,54px);
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+}
+h2 {
+  font-size: 21px;
+  letter-spacing: -.6px;
+}
+h3 {
+  font-size: 16px;
+}
+button,select {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  padding: 7px 11px;
+}
+button:hover,select:hover {
+  border-color: #63857c;
+}
+button:focus-visible,select:focus-visible,summary:focus-visible {
+  outline: 3px solid #327eab;
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+.source {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4a7c70;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  margin: 5px 0 18px;
+}
+.stat {
+  padding: 13px 20px;
+  border-right: 1px solid var(--line);
+}
+.stat:last-child {
+  border: 0;
+}
+.stat strong {
+  display: block;
+  font-size: 30px;
+  line-height: 1.18;
+  letter-spacing: -1.2px;
+  font-variant-numeric: tabular-nums;
+}
+.stat span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.stat:first-child {
+  background: #e6f2e8;
+}
+.chartpanel {
+  background: var(--navy);
+  border-radius: 13px;
+  color: #fff;
+  padding: 18px 22px 12px;
+}
+.chartpanel small {
+  color: #b8cecb;
+}
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.legend b {
+  display: inline-block;
+  width: 11px;
+  height: 4px;
+  margin: 0 5px 3px 0;
+}
+.legend b.age {
+  background: var(--mint);
+}
+.legend b.rpc {
+  background: var(--orange);
+}
+.legend b.limit {
+  border-top: 2px dashed #e2e5de;
+}
+.chartpanel svg {
+  width: 100%;
+  height: 170px;
+  display: block;
+  margin-top: 8px;
+}
+.chartpanel text {
+  fill: #c4d5d2;
+  font: 11px var(--mono);
+}
+.chartpanel .grid {
+  stroke: #385256;
+}
+.chartpanel .hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0,1.12fr) minmax(0,1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  min-width: 0;
+}
+.card>p {
+  margin: 4px 0 12px;
+}
+.filter {
+  font-size: 13px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+td,th {
+  text-align: right;
+  padding: 6px 5px;
+  border-bottom: 1px solid #e1e7e5;
+  font-variant-numeric: tabular-nums;
+}
+th {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+td:first-child,th:first-child,td:last-child,th:last-child {
+  text-align: left;
+}
+tbody tr.active {
+  background: #e7f2ec;
+}
+td button {
+  border: 0;
+  background: transparent;
+  font: 13px var(--mono);
+  padding: 3px 4px;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pill {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.stale {
+  background: #fce7dc;
+  color: #863819;
+}
+.fresh {
+  background: #dff1e5;
+  color: #205a47;
+}
+.unknown {
+  background: #ebedf4;
+  color: #50586b;
+}
+.pager {
+  margin-top: 10px;
+  font-size: 12px;
+}
+.pager button {
+  padding: 3px 10px;
+}
+.detailhead {
+  align-items: flex-start;
+}
+.kicker {
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  font: 600 11px var(--mono);
+  color: var(--teal);
+}
+.detailhead h2 {
+  margin: 3px 0;
+}
+.detailage {
+  font: 700 22px var(--mono);
+  white-space: nowrap;
+}
+.bar {
+  display: flex;
+  height: 17px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #e8edeb;
+  margin: 10px 0;
+}
+.phase {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 3px 0;
+  font-size: 13px;
+}
+.phase i {
+  height: 8px;
+  width: 8px;
+  border-radius: 2px;
+}
+.phase b {
+  font: 13px var(--mono);
+}
+details {
+  margin-top: 10px;
+  font-size: 13px;
+}
+summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-weight: 700;
+}
+.evidence {
+  font: 12px/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+footer {
+  font: 11px/1.5 var(--mono);
+  color: var(--muted);
+  padding: 2px 0 25px;
+  overflow-wrap: anywhere;
+}
+.warn {
+  background: #fff0cb;
+  color: #61410d;
+  padding: 10px;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+#empty {
+  padding: 16px 0;
+}
+.tablewrap {
+  overflow-x: auto;
+}
+.sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+.detailnote {
+  padding: 7px 10px;
+  background: #f2f6f3;
+  border-left: 3px solid #619b83;
+  margin: 8px 0;
+}
+@media(max-width:800px) {
+  .lower {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .stat {
+    border-bottom: 1px solid var(--line);
+  }
+  .intro,.chartpanel .flex {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .context {
+    font-size: 11px;
+  }
+  .chartpanel {
+    padding: 16px 13px;
+  }
+  .chartpanel svg {
+    height: 140px;
+  }
+  .card {
+    padding: 14px;
+  }
+  .legend {
+    gap: 9px;
+  }
+  .stat strong {
+    font-size: 25px;
+  }
+}
+@media(max-width:480px) {
+  .context {
+    max-width: 130px;
+    text-align: right;
+  }
+  .filter {
+    max-width: 150px;
+  }
+  .intro {
+    padding-top: 20px;
+  }
+  .flex {
+    gap: 7px;
+  }
+  .detailage {
+    font-size: 17px;
+  }
+}
+header {background:#142c31;color:#f3f7f5}
+header .context {color:#c5d7d5}
+header .glyph {background:#bfd9a1}
+header .glyph i {background:#213c38}
+body {background:#f5f6f0}
+.intro {padding-top:26px}
+#download {background:#1e3b39;color:white;border-color:#1e3b39;font-weight:650}
+.focus {display:grid;grid-template-columns:.88fr 1.12fr;background:#142f34;color:#f5f7ee;border-radius:15px;overflow:hidden;margin-bottom:14px}
+.focus-copy,.timeline {padding:clamp(19px,2.5vw,34px)}
+.scope-label,.timeline-title span {font:12px var(--mono);color:#c4dac8}
+.focus-copy h2 {font-size:clamp(25px,3.2vw,46px);line-height:1.05;letter-spacing:-1.6px;margin:12px 0}
+.focus-copy p {color:#d4e1db}
+.measure {display:flex;gap:32px;margin:20px 0 0}
+.measure dt {font-size:12px;color:#c4d6cc}
+.measure dd {margin:2px 0 0;font:600 clamp(19px,2.2vw,31px) var(--mono);color:#efc89c}
+.measure div+div dd {color:#c7e8bc}
+.timeline {align-self:stretch;background:#1d393d;display:flex;flex-direction:column;justify-content:center}
+.timeline-title {display:flex;justify-content:space-between;align-items:center;gap:10px}
+#track {position:relative;height:38px;margin:16px 7px 14px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),#537073 calc(10% - 1px),#537073 10%) left bottom/100% 7px no-repeat}
+#track:before {content:"";position:absolute;left:0;right:0;top:19px;border-top:1px solid #8fa8a2}
+#track i {position:absolute;top:15px;width:8px;height:8px;border-radius:50%;background:#c2ddb3;transform:translateX(-50%)}
+#track .deadline {top:0;height:36px;width:0;border:1px dashed #ffe5a4;border-radius:0;background:none}
+#track .consumed {background:#f9a56e;width:12px;height:12px;top:13px}
+#marks {display:flex;gap:9px 16px;flex-wrap:wrap}
+#marks small,#marks b {display:block}
+#marks small {color:#becec7;font-size:11px}
+#marks b {font:12px var(--mono)}
+.stats {border-radius:10px}
+.stat:first-child {background:#e9efdc}
+.chartpanel {background:#223b3c}
+@media(max-width:800px){.focus{grid-template-columns:1fr}.timeline{padding-top:18px}.measure{gap:25px}.focus-copy h2{letter-spacing:-.8px}}
+</style>
+</head>
+<body>
+<header>
+<div>
+<div class="brand">
+<span class="glyph" aria-hidden="true">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</span>AgeScope</div>
+<span class="context minor">QNX SDP 8.0 &nbsp; / &nbsp; Trace analysis</span>
+</div>
+</header>
+<main>
+<div class="intro flex">
+<div>
+<h1>Freshness analysis</h1>
+<p class="source">
+<span class="dot">
+</span>
+<span id="provenance">
+</span>
+</p>
+</div>
+<button id="download">Export decisions ↓</button>
+</div>
+<section id="focus" class="focus">
+<div class="focus-copy"><span class="scope-label" id="focusid"></span><h2 id="finding"></h2>
+<p id="cause"></p><dl class="measure"><div><dt>Sample age</dt><dd id="focusage"></dd></div><div><dt>RPC time</dt><dd id="focusrpc"></dd></div></dl></div>
+<div class="timeline"><div class="timeline-title"><h3>Request timeline</h3><span id="limit"></span></div>
+<div id="track" aria-label="Events on a common elapsed time scale"></div>
+<div id="marks"></div></div></section>
+<div class="stats">
+<div class="stat">
+<strong id="hidden">
+</strong>
+<span>Stale despite a timely reply</span>
+</div>
+<div class="stat">
+<strong id="stale">
+</strong>
+<span>Stale samples / requests</span>
+</div>
+<div class="stat">
+<strong id="tail">
+</strong>
+<span>99th percentile sample age</span>
+</div>
+<div class="stat">
+<strong id="unknown">
+</strong>
+<span>Unknown age verdicts</span>
+</div>
+</div>
+<div id="warning" hidden class="warn">
+</div>
+<section class="chartpanel">
+<div class="flex">
+<div>
+<h2>Sample age and round-trip time</h2>
+<small id="chartdesc">
+</small>
+</div>
+<div class="legend">
+<span>
+<b class="age">
+</b>Sample age</span>
+<span>
+<b class="rpc">
+</b>RPC time</span>
+<span>
+<b class="limit">
+</b>Budget</span>
+</div>
+</div>
+<svg id="plot" viewBox="0 0 1000 165" role="img" aria-label="Age and RPC duration by request">
+</svg>
+</section>
+<div class="lower">
+<section class="card">
+<div class="flex">
+<h2>Request ledger</h2>
+<select id="filter" aria-label="Filter requests">
+<option>All requests</option>
+<option>Hidden misses</option>
+<option>Stale</option>
+<option>Fresh</option>
+<option>Unknown</option>
+<option>Incomplete evidence</option>
+</select>
+</div>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Stream / ID</th>
+<th>Age</th>
+<th>RPC</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody id="ledger">
+</tbody>
+</table>
+</div>
+<p id="empty" hidden>No requests match this filter.</p>
+<div class="pager flex">
+<span id="range">
+</span>
+<div>
+<button id="prev" aria-label="Previous page">←</button> <button id="next" aria-label="Next page">→</button>
+</div>
+</div>
+</section>
+<section class="card" id="inspector">
+<div class="detailhead flex">
+<div>
+<span class="kicker">Request detail</span>
+<h2 id="detailtitle">
+</h2>
+</div>
+<span id="detailage" class="detailage">
+</span>
+</div>
+<p id="sampleid" class="sub">
+</p>
+<div id="bar" class="bar">
+</div>
+<div id="phases">
+</div>
+<p id="explain" class="detailnote">
+</p>
+<details id="raw">
+<summary>Inspect trace lines</summary>
+<div id="evidence" class="evidence">
+</div>
+</details>
+</section>
+</div>
+<footer id="digest">
+</footer>
+</main>
+<script>"use strict";
+
+const data = {"schema":1,"source":"Measured Linux workload","release":"Linux","frequency":1000000000,"input_sha256":"93028f1392f6ae88fe5cb623ec805957831cf5168c32748777b197089bbc2b76","lines":16,"budget_us":50000,"gate":"INCOMPLETE","phases":["Before send","Handoff","Service","Return"],"issues":[],"summary":{"requests":2,"fresh":1,"stale":0,"unknown":1,"hidden":0,"incomplete":1,"p50_us":6761.399,"p99_us":6761.399,"max_us":6761.399},"rows":[{"stream":1,"request":1,"sample":1,"age_us":null,"rpc_us":null,"verdict":"Unknown","rpc_verdict":"Unknown","phases_us":null,"largest_phase":null,"evidence":{"sample":[{"line":3,"tick":"126659326451886","cpu":null}],"published":[{"line":4,"tick":"126659326452427","cpu":null}],"send":[{"line":5,"tick":"126659326758671","cpu":null}],"receive":[{"line":6,"tick":"126659326786924","cpu":null}],"reply":[{"line":7,"tick":"126659327030030","cpu":null}],"returned":[{"line":8,"tick":"126659327051530","cpu":null}],"use":[]},"notes":["Missing use"],"kernel_context":null,"intervals_us":{"Producer":0.541,"Cache":306.244,"IPC call":292.859}},{"stream":1,"request":2,"sample":2,"age_us":6761.399,"rpc_us":370.364,"verdict":"Fresh","rpc_verdict":"Fresh","phases_us":[329.337,19.477,337.041,6075.544],"largest_phase":"Return","evidence":{"sample":[{"line":9,"tick":"126659333119880","cpu":null}],"published":[{"line":10,"tick":"126659333120301","cpu":null}],"send":[{"line":11,"tick":"126659333449217","cpu":null}],"receive":[{"line":12,"tick":"126659333468694","cpu":null}],"reply":[{"line":13,"tick":"126659333805735","cpu":null}],"returned":[{"line":14,"tick":"126659333819581","cpu":null}],"use":[{"line":15,"tick":"126659339881279","cpu":null}]},"notes":[],"kernel_context":null,"intervals_us":{"Producer":0.421,"Cache":328.916,"IPC call":370.364,"Consumer":6061.698}}]};
+const $ = id => document.getElementById(id),
+  ns = "http://www.w3.org/2000/svg";
+const colors = ["#3d7970", "#a5b7e4", "#d7a162", "#789baa"],
+  stages = ["sample", "send", "receive", "reply", "use"];
+const fmt = x => x == null ? "—" : x >= 1000 ? (x / 1000).toFixed(2) + " ms" : x.toFixed(1) + " µs";
+const hidden = r => r.verdict === "Stale" && r.rpc_verdict === "Fresh";
+const perPage = 8;
+let filtered = data.rows,
+  selected = firstReusedMiss() || data.rows.find(hidden) || data.rows[0],
+  page = 0;
+function firstReusedMiss() {
+  const seen = new Set();
+  for (const row of data.rows) {
+    const origin = row.evidence.sample[0]?.line;
+    if (origin && seen.has(origin) && hidden(row)) return row;
+    seen.add(origin);
+  }
+}
+function focusRequest(row) {
+  const limit = row.budget_us ?? data.budget_us;
+  const labels = {sample:"Acquired", published:"Published", send:"Sent", receive:"Received", reply:"Replied", returned:"Returned", use:"Consumed"};
+  put("focusid", "STREAM " + row.stream + "  /  REQUEST " + row.request + "  /  SAMPLE " + (row.sample ?? "—"));
+  put("finding", hidden(row) ? "Timely reply. Stale sample." : row.verdict === "Stale" ? "Freshness budget exceeded." : row.verdict === "Fresh" ? "Sample within budget." : "Insufficient timing evidence.");
+  const ms = value => value == null ? "Unknown" : (value / 1000).toFixed(3) + " ms";
+  put("focusage",ms(row.age_us)); put("focusrpc",ms(row.rpc_us)); put("limit","Budget  " + fmt(limit));
+  const cause = row.phases_us ? "At send, sample " + row.sample + " was already " + ms(row.phases_us[0]) + " old." : row.notes.join(". ");
+  let diagnosis = cause;
+  if (row.verdict === "Stale" && row.phases_us) {
+    const ordered = Object.keys(labels).filter(k => row.evidence[k]?.length === 1);
+    const origin = BigInt(row.evidence.sample[0].tick);
+    const late = ordered.findIndex(k => (BigInt(row.evidence[k][0].tick)-origin)*1000000n > BigInt(limit)*BigInt(data.frequency));
+    if (late > 0) diagnosis += " The first over-budget marker is " + labels[ordered[late]].toLowerCase() + " (line " + row.evidence[ordered[late]][0].line + ").";
+  }
+  put("cause",diagnosis);
+  const track=$("track"), list=$("marks");
+  track.replaceChildren(); list.replaceChildren();
+  const start=row.evidence.sample;
+  if (row.verdict==="Unknown" || start.length!==1) {
+    list.append(element("p","A reliable acquisition-to-use timeline requires consistent endpoints."));
+    return;
+  }
+  const end=Math.max(limit,row.age_us)*1.09;
+  const pin=(t,klass,title)=>{
+    const dot=element("i","");
+    dot.className=klass; dot.title=title; dot.style.left=(100*t/end)+"%";track.append(dot);
+  };
+  pin(limit,"deadline","Freshness deadline · "+fmt(limit));
+  for(const [key,label] of Object.entries(labels)) {
+    const entry=row.evidence[key]?.[0];
+    if(!entry) continue;
+    const t=Number(BigInt(entry.tick)-BigInt(start[0].tick))*1000000/data.frequency;
+    pin(t,key==="use"?"consumed":"event",label+" · "+fmt(t));
+    const cell=element("div","");
+    cell.append(element("small",label),element("b",ms(t)));
+    cell.title="Source line "+entry.line;
+    list.append(cell);
+  }
+}
+function put(id, text) {
+  $(id).textContent = text;
+}
+function element(tag, text) {
+  const n = document.createElement(tag);
+  n.textContent = text;
+  return n;
+}
+function svg(tag, attrs, text) {
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  $("plot").append(n);
+  return n;
+}
+function inspect(row) {
+  selected = row;
+  focusRequest(row);
+  put("detailtitle", "Stream " + row.stream + " / request " + row.request);
+  put("detailage", fmt(row.age_us));
+  put("sampleid", "Sample " + (row.sample ?? "unknown") + " · " + row.verdict + " at a " + fmt(data.budget_us) + " budget");
+  $("phases").replaceChildren();
+  $("bar").replaceChildren();
+  $("bar").hidden = !row.phases_us;
+  if (row.phases_us) row.phases_us.forEach((v, i) => {
+    const segment = element("span", "");
+    segment.style.width = 100 * v / (row.age_us || 1) + "%";
+    segment.style.background = colors[i];
+    $("bar").append(segment);
+    const line = element("div", "");
+    line.className = "phase";
+    const swatch = element("i", "");
+    swatch.style.background = colors[i];
+    line.append(swatch, element("span", data.phases[i]), element("b", fmt(v)));
+    $("phases").append(line);
+  });
+  let msg = row.notes.join(". ");
+  if (!msg && hidden(row)) msg = "The reply took " + fmt(row.rpc_us) + ". The sample was already " + fmt(row.phases_us[0]) + " old at send.";
+  if (!msg) msg = "The largest measured interval was " + row.largest_phase.toLowerCase() + ".";
+  put("explain", msg);
+  const evidence = Object.keys(row.evidence).map(s => s.padEnd(8) + " " + (row.evidence[s].map(m => "line " + m.line + " · tick " + m.tick + (m.cpu === null ? "" : " · CPU " + m.cpu)).join(", ") || "missing"));
+  if(row.intervals_us) for (const [name,value] of Object.entries(row.intervals_us)) evidence.push(name+" interval  "+fmt(value));
+  if(row.file_order_differs) evidence.push("Timestamp order differs from file order.");
+  const kernel = row.kernel_context;
+  if (kernel) {
+    evidence.push("", "Client PID " + kernel.pid + " / TID " + kernel.tid + " · bound at line " + kernel.binding_line);
+    evidence.push(kernel.count + " kernel transitions in the RPC window");
+    for (const event of kernel.events) evidence.push(event.state + "  +" + fmt(event.offset_us) + " · CPU " + event.cpu + " · line " + event.line);
+    for (let i=1; i<kernel.events.length; i++) {
+      const a=kernel.events[i-1], b=kernel.events[i];
+      if(a.state==="THREADY" && b.state==="THRUNNING") evidence.push("Observed ready-to-running interval  "+fmt(b.offset_us-a.offset_us)+" · lines "+a.line+"–"+b.line);
+    }
+    if (kernel.count > kernel.events.length) evidence.push("First " + kernel.events.length + " shown");
+  }
+  put("evidence", evidence.join("\n"));
+}
+function table() {
+  const start = page * perPage,
+    slice = filtered.slice(start, start + perPage),
+    body = $("ledger");
+  body.replaceChildren();
+  for (const row of slice) {
+    const tr = element("tr", "");
+    if (row === selected) tr.className = "active";
+    const cell = element("td", ""),
+      b = element("button", row.stream + " / " + row.request);
+    b.onclick = () => {
+      inspect(row);
+      table();
+      chart();
+    };
+    cell.append(b);
+    const status = element("td", ""),
+      badge = element("span", row.verdict);
+    badge.className = "pill " + row.verdict.toLowerCase();
+    status.append(badge);
+    tr.append(cell, element("td", fmt(row.age_us)), element("td", fmt(row.rpc_us)), status);
+    body.append(tr);
+  }
+  $("prev").disabled = page === 0;
+  $("next").disabled = start + perPage >= filtered.length;
+  $("empty").hidden = !!slice.length;
+  put("range", filtered.length ? start + 1 + "–" + Math.min(start + perPage, filtered.length) + " of " + filtered.length : "0 results");
+}
+function chart() {
+  const p = $("plot");
+  p.replaceChildren();
+  const group = filtered.slice(page * perPage, page * perPage + perPage);
+  put("chartdesc", "Current ledger page · budget " + fmt(data.budget_us));
+  if (!group.length) {
+    svg("text", {
+      x: 50,
+      y: 70
+    }, "No matching requests");
+    return;
+  }
+  const peak = Math.max(data.budget_us, ...group.map(r => Math.max(r.age_us || 0, r.rpc_us || 0))) * 1.12;
+  const x = i => 70 + (i + .5) * 900 / group.length,
+    y = t => 134 - 116 * t / peak;
+  for (const fraction of [0, .5, 1]) {
+    const py = y(peak * fraction);
+    svg("line", {
+      x1: 64,
+      x2: 982,
+      y1: py,
+      y2: py,
+      class: "grid"
+    });
+    svg("text", {
+      x: 57,
+      y: py + 4,
+      "text-anchor": "end"
+    }, fmt(peak * fraction));
+  }
+  svg("line", {
+    x1: 64,
+    x2: 982,
+    y1: y(data.budget_us),
+    y2: y(data.budget_us),
+    stroke: "#eceddf",
+    "stroke-dasharray": "5 5"
+  });
+  group.forEach((r, i) => {
+    const px = x(i);
+    if (r === selected) svg("rect", {
+      x: px - 21,
+      y: 9,
+      width: 42,
+      height: 128,
+      rx: 5,
+      fill: "#ffffff",
+      "fill-opacity": .07
+    });
+    for (const [v, dx, col] of [[r.age_us, -5, "#a7edbb"], [r.rpc_us, 5, "#ffaf82"]]) if (v !== null) {
+      svg("line", {
+        x1: px + dx,
+        x2: px + dx,
+        y1: y(0),
+        y2: y(v),
+        stroke: col,
+        "stroke-width": 5
+      });
+      svg("circle", {
+        cx: px + dx,
+        cy: y(v),
+        r: 4,
+        fill: col
+      });
+    }
+    svg("text", {
+      x: px,
+      y: 156,
+      "text-anchor": "middle"
+    }, r.stream + "/" + r.request);
+    const hit = svg("rect", {
+      x: px - 24,
+      y: 7,
+      width: 48,
+      height: 133,
+      class: "hit"
+    });
+    hit.onclick = () => {
+      inspect(r);
+      table();
+      chart();
+    };
+  });
+}
+function changePage(n) {
+  page = n;
+  const r = filtered[page * perPage];
+  if (r) inspect(r);
+  table();
+  chart();
+}
+$("filter").onchange = () => {
+  const f = $("filter").value;
+  filtered = data.rows.filter(r => f === "All requests" || (f === "Hidden misses" ? hidden(r) : f === "Incomplete evidence" ? !r.phases_us : r.verdict === f));
+  $("inspector").hidden = !filtered.length;
+  $("focus").hidden = !filtered.length;
+  changePage(0);
+};
+$("prev").onclick = () => changePage(page - 1);
+$("next").onclick = () => changePage(page + 1);
+$("download").onclick = () => {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {
+    type: "application/json"
+  });
+  const url = URL.createObjectURL(blob);
+  const a = element("a", "");
+  a.href = url;
+  a.download = "agescope-decisions.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+put("provenance", data.source + " · " + data.summary.requests + " planned requests");
+put("hidden", data.summary.hidden);
+put("stale", data.summary.stale + " / " + data.summary.requests);
+put("tail", fmt(data.summary.p99_us));
+put("unknown", data.summary.unknown);
+put("digest", "Input SHA-256 " + data.input_sha256 + " · " + data.lines + " lines · gate " + data.gate);
+if (data.issues.length || data.summary.incomplete) {
+  $("warning").hidden = false;
+  put("warning", [...data.issues, data.summary.incomplete + " requests with incomplete phase evidence"].join(" · "));
+}
+page = Math.floor(data.rows.indexOf(selected) / perPage);
+inspect(selected);
+table();
+chart();
+</script>
+</body>
+</html>
