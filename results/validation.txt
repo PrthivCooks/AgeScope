@@ -1,0 +1,77 @@
+AgeScope release verification on Linux, from the extracted source archive.
+
+$ make verify
+python3 -m unittest discover -s tests -v
+test_bad_inputs (test_analysis.ParserAndCliTest.test_bad_inputs) ... ok
+test_cli_exit_and_atomic_exports (test_analysis.ParserAndCliTest.test_cli_exit_and_atomic_exports) ... ok
+test_real_host_workload (test_analysis.ParserAndCliTest.test_real_host_workload) ... ok
+test_source_provenance_and_hex_code (test_analysis.ParserAndCliTest.test_source_provenance_and_hex_code) ... ok
+test_unrelated_kernel_events_ignored_and_hash_retained (test_analysis.ParserAndCliTest.test_unrelated_kernel_events_ignored_and_hash_retained) ... ok
+test_workload_argument_and_output_errors (test_analysis.ParserAndCliTest.test_workload_argument_and_output_errors) ... ok
+test_boundary_inclusive_and_fractional_frequency (test_analysis.TransactionTest.test_boundary_inclusive_and_fractional_frequency) ... ok
+test_conflicting_sample_rejected (test_analysis.TransactionTest.test_conflicting_sample_rejected) ... ok
+test_distinct_stream_id_namespaces (test_analysis.TransactionTest.test_distinct_stream_id_namespaces) ... ok
+test_duplicate_origin_ambiguous_for_all_consumers (test_analysis.TransactionTest.test_duplicate_origin_ambiguous_for_all_consumers) ... ok
+test_fully_missing_requests_counted (test_analysis.TransactionTest.test_fully_missing_requests_counted) ... ok
+test_invalid_budget (test_analysis.TransactionTest.test_invalid_budget) ... ok
+test_missing_sample_leaves_only_baseline (test_analysis.TransactionTest.test_missing_sample_leaves_only_baseline) ... ok
+test_phase_loss_preserves_endpoint_measurement (test_analysis.TransactionTest.test_phase_loss_preserves_endpoint_measurement) ... ok
+test_plan_conflicts_and_bounds (test_analysis.TransactionTest.test_plan_conflicts_and_bounds) ... ok
+test_reuse_across_32bit_rollover_and_cores (test_analysis.TransactionTest.test_reuse_across_32bit_rollover_and_cores) ... ok
+test_reversed_phase_times (test_analysis.TransactionTest.test_reversed_phase_times) ... ok
+test_shuffled_emission_file_order_keeps_temporal_join (test_analysis.TransactionTest.test_shuffled_emission_file_order_keeps_temporal_join) ... ok
+test_use_loss_abstains (test_analysis.TransactionTest.test_use_loss_abstains) ... ok
+test_bound_tid_and_window (test_kernel.KernelContextTest.test_bound_tid_and_window) ... ok
+test_capture_with_filtered_thread_events (test_kernel.KernelContextTest.test_capture_with_filtered_thread_events) ... ok
+test_duplicate_binding_rejected (test_kernel.KernelContextTest.test_duplicate_binding_rejected) ... ok
+test_documented_wire_shape_above_32_bits (test_probe.WireProbe.test_documented_wire_shape_above_32_bits) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.434s
+
+OK
+python3 -m host results/seed-11.loss.trace --budget-us 5000 --html build/loss-test.html
+INCOMPLETE | Linux replay with injected marker loss | 80 planned | 55 stale | 42 missed by RPC | 11 unknown
+node tests/report_controls.cjs
+Report controller checks passed: selection, pagination, filters, empty state, phase detail, kernel evidence, loss and JSON export.
+python3 -m benchmarks.verify_archive
+Recomputed 65 paired method/seed/budget records; both HTML reports, JSON and stress digest match.
+Exit 0
+
+$ python3 -m qnx.verify_probe examples/probe.fixture.txt
+Synthetic QNX-format fixture | 24000000 ticks/s | CPU 0 | line 5
+Exit 0
+
+$ python3 -m benchmarks.check_oracle results/decisions.json results/seed-11.oracle.csv
+{
+  "requests": 80,
+  "disagreements": [],
+  "unknown": [],
+  "max_absolute_difference_us": 7.414000000000669
+}
+Exit 0
+
+$ ffprobe -v error -show_entries stream=codec_type,codec_name:format=duration -of json demo/agescope.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "codec_type": "video"
+        },
+        {
+            "codec_name": "aac",
+            "codec_type": "audio"
+        },
+        {
+            "codec_name": "mov_text",
+            "codec_type": "subtitle"
+        }
+    ],
+    "format": {
+        "duration": "135.458231"
+    }
+}
+Exit 0

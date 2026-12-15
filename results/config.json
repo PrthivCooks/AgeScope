@@ -1,0 +1,20 @@
+{
+  "seeds": [
+    11,
+    29,
+    47,
+    71,
+    97
+  ],
+  "count": 80,
+  "fault_us": 7000,
+  "budget_us": 5000,
+  "drop_use_every": 7,
+  "drop_receive_every": 11,
+  "sweep_us": [
+    3000,
+    5000,
+    8000,
+    12000
+  ]
+}

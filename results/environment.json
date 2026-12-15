@@ -1,0 +1,10 @@
+{
+  "system": "Linux",
+  "kernel": "7.0.0-38-generic",
+  "machine": "x86_64",
+  "python": "3.12.3",
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "transport": "two anonymous pipes, two threads",
+  "clock": "CLOCK_MONOTONIC",
+  "target_runs": 0
+}

@@ -1,0 +1,10 @@
+{
+  "source": "Synthetic QNX-format stress fixture analyzed on Linux",
+  "requests": 10000,
+  "input_lines": 50008,
+  "expected_hidden": 10000,
+  "observed_hidden": 10000,
+  "seconds": 0.5544938710008864,
+  "peak_rss_kib": 70120,
+  "sha256": "47c560c07a8a81982c560505fcc826924fbde10d30e9d4535eab513e16f2cca8"
+}

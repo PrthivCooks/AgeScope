@@ -1,0 +1,42 @@
+python3 -m unittest discover -s tests -v
+test_bad_inputs (test_analysis.ParserAndCliTest.test_bad_inputs) ... ok
+test_cli_exit_and_atomic_exports (test_analysis.ParserAndCliTest.test_cli_exit_and_atomic_exports) ... ok
+test_real_host_workload (test_analysis.ParserAndCliTest.test_real_host_workload) ... ok
+test_source_provenance_and_hex_code (test_analysis.ParserAndCliTest.test_source_provenance_and_hex_code) ... ok
+test_unrelated_kernel_events_ignored_and_hash_retained (test_analysis.ParserAndCliTest.test_unrelated_kernel_events_ignored_and_hash_retained) ... ok
+test_workload_argument_and_output_errors (test_analysis.ParserAndCliTest.test_workload_argument_and_output_errors) ... ok
+test_boundary_inclusive_and_fractional_frequency (test_analysis.TransactionTest.test_boundary_inclusive_and_fractional_frequency) ... ok
+test_conflicting_sample_rejected (test_analysis.TransactionTest.test_conflicting_sample_rejected) ... ok
+test_distinct_stream_id_namespaces (test_analysis.TransactionTest.test_distinct_stream_id_namespaces) ... ok
+test_duplicate_origin_ambiguous_for_all_consumers (test_analysis.TransactionTest.test_duplicate_origin_ambiguous_for_all_consumers) ... ok
+test_fully_missing_requests_counted (test_analysis.TransactionTest.test_fully_missing_requests_counted) ... ok
+test_invalid_budget (test_analysis.TransactionTest.test_invalid_budget) ... ok
+test_missing_sample_leaves_only_baseline (test_analysis.TransactionTest.test_missing_sample_leaves_only_baseline) ... ok
+test_phase_loss_preserves_endpoint_measurement (test_analysis.TransactionTest.test_phase_loss_preserves_endpoint_measurement) ... ok
+test_plan_conflicts_and_bounds (test_analysis.TransactionTest.test_plan_conflicts_and_bounds) ... ok
+test_reuse_across_32bit_rollover_and_cores (test_analysis.TransactionTest.test_reuse_across_32bit_rollover_and_cores) ... ok
+test_reversed_phase_times (test_analysis.TransactionTest.test_reversed_phase_times) ... ok
+test_shuffled_emission_file_order_keeps_temporal_join (test_analysis.TransactionTest.test_shuffled_emission_file_order_keeps_temporal_join) ... ok
+test_use_loss_abstains (test_analysis.TransactionTest.test_use_loss_abstains) ... ok
+test_bound_tid_and_window (test_kernel.KernelContextTest.test_bound_tid_and_window) ... ok
+test_capture_with_filtered_thread_events (test_kernel.KernelContextTest.test_capture_with_filtered_thread_events) ... ok
+test_duplicate_binding_rejected (test_kernel.KernelContextTest.test_duplicate_binding_rejected) ... ok
+test_documented_wire_shape_above_32_bits (test_probe.WireProbe.test_documented_wire_shape_above_32_bits) ... ok
+test_bad_contract_and_mixed_domain (test_regression.UpgradeTests.test_bad_contract_and_mixed_domain) ... ok
+test_ci_outcomes (test_regression.UpgradeTests.test_ci_outcomes) ... ok
+test_official_example_lexemes (test_regression.UpgradeTests.test_official_example_lexemes) ... ok
+test_optional_phase_accounting (test_regression.UpgradeTests.test_optional_phase_accounting) ... ok
+test_published_qnx_capture (test_regression.UpgradeTests.test_published_qnx_capture) ... ok
+test_stream_budget_and_reordering (test_regression.UpgradeTests.test_stream_budget_and_reordering) ... ok
+test_user_string_with_wide_data_words (test_regression.UpgradeTests.test_user_string_with_wide_data_words) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.468s
+
+OK
+python3 -m host results/seed-11.loss.trace --budget-us 5000 --html build/loss-test.html
+INCOMPLETE | Linux replay with injected marker loss | 80 planned | 55 stale | 42 missed by RPC | 11 unknown
+node tests/report_controls.cjs
+Report controller checks passed: selection, pagination, filters, empty state, phase detail, kernel evidence, loss and JSON export.
+python3 -m benchmarks.verify_archive
+Recomputed 65 paired method/seed/budget records; both HTML reports, JSON and stress digest match.
