@@ -1,0 +1,100 @@
+TRACEPRINTER version 1.02
+TRACEPARSER LIBRARY version 1.02
+ -- HEADER FILE INFORMATION --
+            TRACE_DATE:: Sun Nov  8 10:16:02 2026
+       TRACE_VER_MAJOR:: 2
+       TRACE_VER_MINOR:: 01
+   TRACE_LITTLE_ENDIAN:: TRUE
+        TRACE_ENCODING:: 16 byte events
+       TRACE_BOOT_DATE:: Sun Nov  8 08:48:43 2026
+  TRACE_CYCLES_PER_SEC:: 2804090125
+         TRACE_CPU_NUM:: 2
+         TRACE_SYSNAME:: QNX
+        TRACE_NODENAME:: noname
+     TRACE_SYS_RELEASE:: 8.0.0
+     TRACE_SYS_VERSION:: 2026/06/05-16:26:03EDT
+         TRACE_MACHINE:: x86pc
+     TRACE_SYSPAGE_LEN:: 2384
+       TRACE_FILE_NAME:: /tmp/kevdemo/demo_inversion.kev
+TRACE_TRACELOGGER_ARGS:: tracelogger -w -s 3 -f /tmp/kevdemo/demo_inversion.kev
+ -- KERNEL EVENTS --
+t:0xd5d29a4793c CPU:00 CONTROL         :TIME               msb:0x00000d5d lsb(offset):0x29a4793c
+t:0xd5d29a4793c CPU:00 CONTROL         :BUFFER             sequence = 1, num_events = 1010
+
+t:0xd5d29a4793c CPU:00 THREAD          :THRUNNING          pid:2412568 tid:1 priority:10 policy:2
+t:0xd5d29a4c90d CPU:00 SYSTEM          :SEND_IPI_64        target_cpu = 1, ipicmd = 0x000100 TRACE_START
+t:0xd5d29a72d5c CPU:01 CONTROL         :TIME               msb:0x00000d5d lsb(offset):0x29a72d5c
+t:0xd5d29a72d5c CPU:01 CONTROL         :BUFFER             sequence = 1, num_events = 1009
+
+t:0xd5d29a72d5c CPU:01 THREAD          :THRUNNING          pid:1 tid:4 priority:255 policy:8
+t:0xd5d29a793f3 CPU:01 THREAD          :THINTR             pid:1 tid:4 priority:255 policy:8
+t:0xd5d29a7afd2 CPU:00 PROCESS         :PROCCREATE_NAME
+                      ppid:0
+                       pid:1
+                      name:/proc/boot/procnto-smp-instr
+t:0xd5d29a7caef CPU:01 THREAD          :THRUNNING          pid:2392086 tid:1 priority:12 policy:1
+t:0xd5d29a7e8a0 CPU:00 THREAD          :THCREATE           pid:1 tid:1
+t:0xd5d29a80130 CPU:00 PROCESS         :PROCTHREAD_NAME
+                       pid:1
+                       tid:1
+                      name:idle_cpu_0
+t:0xd5d29a818f4 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0xd5d29a83636 CPU:00 THREAD          :THCREATE           pid:1 tid:2
+t:0xd5d29a84036 CPU:00 PROCESS         :PROCTHREAD_NAME
+                       pid:1
+                       tid:2
+                      name:idle_cpu_1
+t:0xd5d29a8489e CPU:00 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0xd5d29a852e5 CPU:00 THREAD          :THCREATE           pid:1 tid:3
+t:0xd5d29a85ac8 CPU:00 PROCESS         :PROCTHREAD_NAME
+                       pid:1
+                       tid:3
+                      name:ipi_cpu_0
+t:0xd5d29a863a7 CPU:00 THREAD          :THINTR             pid:1 tid:3 priority:255 policy:8
+t:0xd5d29a86c8d CPU:00 THREAD          :THCREATE           pid:1 tid:4
+t:0xd5d29a873b0 CPU:00 PROCESS         :PROCTHREAD_NAME
+                       pid:1
+                       tid:4
+                      name:ipi_cpu_1
+t:0xd5d29a879da CPU:00 THREAD          :THINTR             pid:1 tid:4 priority:255 policy:8
+t:0xd5d29a88302 CPU:00 THREAD          :THCREATE           pid:1 tid:5
+t:0xd5d29a88a8c CPU:00 PROCESS         :PROCTHREAD_NAME
+                       pid:1
+                       tid:5
+                      name:clock_cpu_0
+t:0xd5d29a89149 CPU:00 THREAD          :THINTR             pid:1 tid:5 priority:254 policy:8
+t:0xd5d29a899da CPU:00 THREAD          :THCREATE           pid:1 tid:6
+t:0xd5d29a8a177 CPU:00 PROCESS         :PROCTHREAD_NAME
+                       pid:1
+                       tid:6
+                      name:clock_cpu_1
+t:0xd5d29a8a7dd CPU:00 THREAD          :THINTR             pid:1 tid:6 priority:254 policy:8
+t:0xd5d29a8b159 CPU:00 THREAD          :THCREATE           pid:1 tid:7
+t:0xd5d29a8b914 CPU:00 PROCESS         :PROCTHREAD_NAME
+                       pid:1
+                       tid:7
+                      name:sched_sporadic
+t:0xd5d29a8c068 CPU:00 THREAD          :THNANOSLEEP        pid:1 tid:7 priority:1 policy:1
+t:0xd5d29a8c9e5 CPU:00 THREAD          :THCREATE           pid:1 tid:8
+t:0xd5d29a8d52e CPU:00 PROCESS         :PROCTHREAD_NAME
+                       pid:1
+                       tid:8
+                      name:proc_pool_manager
+t:0xd5d29a8dc61 CPU:00 THREAD          :THSEND_NOTIFY      pid:1 tid:8 priority:10 policy:2
+t:0xd5d29a8e56b CPU:00 THREAD          :THCREATE           pid:1 tid:9
+t:0xd5d29a8ed02 CPU:00 PROCESS         :PROCTHREAD_NAME
+                       pid:1
+                       tid:9
+                      name:proc_pool_thread
+t:0xd5d29a8f3a0 CPU:00 THREAD          :THRECEIVE          pid:1 tid:9 priority:10 policy:2
+t:0xd5d29a8fcc6 CPU:00 THREAD          :THCREATE           pid:1 tid:10
+t:0xd5d29a903c0 CPU:00 PROCESS         :PROCTHREAD_NAME
+                       pid:1
+                       tid:10
+                      name:proc_pool_thread
+t:0xd5d29a90a7e CPU:00 THREAD          :THRECEIVE          pid:1 tid:10 priority:10 policy:2
+t:0xd5d29a9138e CPU:00 THREAD          :THCREATE           pid:1 tid:11
+t:0xd5d29a91aa0 CPU:00 PROCESS         :PROCTHREAD_NAME
+                       pid:1
+                       tid:11
+                      name:proc_pool_thread
