@@ -1,0 +1,32 @@
+name: Freshness replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      replay:
+        description: Measured Linux candidate to compare against baseline
+        type: choice
+        required: true
+        default: candidate
+        options: [baseline, candidate, ambiguous, missing]
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make verify
+      - name: Compare matched builds
+        env:
+          REPLAY: ${{ inputs.replay || 'baseline' }}
+        run: |
+          python3 -m host.regress results/release/baseline.trace "results/release/$REPLAY.trace" results/release/contract.json --json build/gate.json --junit build/junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: freshness-evidence
+          path: |
+            build/gate.json
+            build/junit.xml
