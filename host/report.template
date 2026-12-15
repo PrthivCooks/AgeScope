@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgeScope · Freshness report</title>
+<style>/* VIEW_STYLES */</style>
+</head>
+<body>
+<header>
+<div>
+<div class="brand">
+<span class="glyph" aria-hidden="true">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</span>AgeScope</div>
+<span class="context minor">QNX SDP 8.0 &nbsp; / &nbsp; Trace analysis</span>
+</div>
+</header>
+<main>
+<div class="intro flex">
+<div>
+<h1>Freshness analysis</h1>
+<p class="source">
+<span class="dot">
+</span>
+<span id="provenance">
+</span>
+</p>
+</div>
+<button id="download">Export decisions ↓</button>
+</div>
+<section id="focus" class="focus">
+<div class="focus-copy"><span class="scope-label" id="focusid"></span><h2 id="finding"></h2>
+<p id="cause"></p><dl class="measure"><div><dt>Sample age</dt><dd id="focusage"></dd></div><div><dt>RPC time</dt><dd id="focusrpc"></dd></div></dl></div>
+<div class="timeline"><div class="timeline-title"><h3>Request timeline</h3><span id="limit"></span></div>
+<div id="track" aria-label="Events on a common elapsed time scale"></div>
+<div id="marks"></div></div></section>
+<div class="stats">
+<div class="stat">
+<strong id="hidden">
+</strong>
+<span>Stale despite a timely reply</span>
+</div>
+<div class="stat">
+<strong id="stale">
+</strong>
+<span>Stale samples / requests</span>
+</div>
+<div class="stat">
+<strong id="tail">
+</strong>
+<span>99th percentile sample age</span>
+</div>
+<div class="stat">
+<strong id="unknown">
+</strong>
+<span>Unknown age verdicts</span>
+</div>
+</div>
+<div id="warning" hidden class="warn">
+</div>
+<section class="chartpanel">
+<div class="flex">
+<div>
+<h2>Sample age and round-trip time</h2>
+<small id="chartdesc">
+</small>
+</div>
+<div class="legend">
+<span>
+<b class="age">
+</b>Sample age</span>
+<span>
+<b class="rpc">
+</b>RPC time</span>
+<span>
+<b class="limit">
+</b>Budget</span>
+</div>
+</div>
+<svg id="plot" viewBox="0 0 1000 165" role="img" aria-label="Age and RPC duration by request">
+</svg>
+</section>
+<div class="lower">
+<section class="card">
+<div class="flex">
+<h2>Request ledger</h2>
+<select id="filter" aria-label="Filter requests">
+<option>All requests</option>
+<option>Hidden misses</option>
+<option>Stale</option>
+<option>Fresh</option>
+<option>Unknown</option>
+<option>Incomplete evidence</option>
+</select>
+</div>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Stream / ID</th>
+<th>Age</th>
+<th>RPC</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody id="ledger">
+</tbody>
+</table>
+</div>
+<p id="empty" hidden>No requests match this filter.</p>
+<div class="pager flex">
+<span id="range">
+</span>
+<div>
+<button id="prev" aria-label="Previous page">←</button> <button id="next" aria-label="Next page">→</button>
+</div>
+</div>
+</section>
+<section class="card" id="inspector">
+<div class="detailhead flex">
+<div>
+<span class="kicker">Request detail</span>
+<h2 id="detailtitle">
+</h2>
+</div>
+<span id="detailage" class="detailage">
+</span>
+</div>
+<p id="sampleid" class="sub">
+</p>
+<div id="bar" class="bar">
+</div>
+<div id="phases">
+</div>
+<p id="explain" class="detailnote">
+</p>
+<details id="raw">
+<summary>Inspect trace lines</summary>
+<div id="evidence" class="evidence">
+</div>
+</details>
+</section>
+</div>
+<footer id="digest">
+</footer>
+</main>
+<script>/* VIEW_SCRIPT */</script>
+</body>
+</html>
