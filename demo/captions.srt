@@ -1,43 +1,196 @@
 1
-00:00:00,000 --> 00:00:13,000
-How old was the information when the client actually used it? A reply can arrive on time, even when the sensor reading inside it is already stale. AgeScope lets a developer follow that reading back to its acquisition.
+00:00:00,000 --> 00:00:03,500
+How old was the information when the client
+actually used it?
 
 2
-00:00:13,000 --> 00:00:25,000
-Here I'm analyzing one of five measured Linux benchmark traces. The workload deliberately reuses samples and introduces delays. Each request carries a sample identity, so the tool can follow reuse across requests.
+00:00:03,500 --> 00:00:09,500
+A reply can arrive on time, even when the
+sensor reading inside it was already stale.
 
 3
-00:00:25,000 --> 00:00:40,000
-This is the interactive report, served locally. The ledger lets me move between requests from this same recording. Request one uses a fresh sample. Now I'll go back to request three.
+00:00:09,880 --> 00:00:14,500
+AgeScope lets a developer follow that reading
+back to its acquisition.
 
 4
-00:00:40,000 --> 00:00:54,000
-Request three used sample two. Its round trip took zero point four one nine milliseconds. At consumption, the reading was fifteen point two eight one milliseconds old. The freshness budget was five milliseconds.
+00:00:15,200 --> 00:00:20,300
+Here I am analyzing one of five measured Linux
+benchmark traces.
 
 5
-00:00:54,000 --> 00:01:07,000
-Open the trace evidence. Line eight records acquisition. Line thirteen records the send, and line sixteen records consumption. The reading was already over budget before the client sent its request.
+00:00:20,660 --> 00:00:24,400
+The workload deliberately reuses samples and
+introduces delays.
 
 6
-00:01:07,000 --> 00:01:22,000
-What if the last marker disappears? Here I've opened a measured trace with one use record deliberately removed. Filtering for unknown isolates the affected request. Without a consumption timestamp, its age stays unknown.
+00:00:24,760 --> 00:00:30,100
+Each request carries a sample identity, so the
+tool can follow reuse across requests.
 
 7
-00:01:22,000 --> 00:01:34,000
-Now for a build comparison. The absolute budget is fifty milliseconds, with a separate two millisecond limit on how much older a matched sample may become.
+00:00:30,740 --> 00:00:33,500
+This is the interactive report, served
+locally.
 
 8
-00:01:34,000 --> 00:01:49,000
-These are two separately compiled Linux builds. The candidate adds a six millisecond wait before consumption. Both builds satisfy the absolute limit. The paired gate still exits one. The recorded ages show the increase for each request.
+00:00:33,640 --> 00:00:38,300
+The ledger lets me move between requests from
+the same recording.
 
 9
-00:01:49,000 --> 00:02:05,000
-A different input adds a second send that names a conflicting sample. Here is the extra line. The gate exits three. The other request still has a supported failure, and the report preserves that finding.
+00:00:38,600 --> 00:00:41,300
+Request one uses a fresh sample.
 
 10
-00:02:05,000 --> 00:02:27,000
-For the QNX integration, these are actual thread records from an independently published QNX eight point zero point zero virtual machine capture. The host decoder identifies twenty five records across thirteen threads. This excerpt has no application markers, so it cannot supply a sample age.
+00:00:41,500 --> 00:00:44,200
+Now I will go back to request three.
 
 11
-00:02:27,000 --> 00:02:44,000
-The automated checks replay the archived results and exercise the dashboard controls. Synthetic fixtures test the marker join. The native adapter still needs a licensed target run. What a developer gets today is a host tool that shows which sample regressed, and the evidence behind the decision.
+00:00:44,480 --> 00:00:47,250
+Request three used sample two.
+
+12
+00:00:47,440 --> 00:00:50,600
+Its round trip took 0.419 milliseconds.
+
+13
+00:00:50,800 --> 00:00:54,700
+At consumption, the reading was 15.281
+milliseconds old.
+
+14
+00:00:54,700 --> 00:00:57,300
+The freshness budget was five milliseconds.
+
+15
+00:00:58,280 --> 00:01:00,450
+Open the trace evidence.
+
+16
+00:01:00,950 --> 00:01:04,140
+Line eight records acquisition.
+
+17
+00:01:04,450 --> 00:01:09,040
+Line thirteen records the send, and line
+sixteen records consumption.
+
+18
+00:01:09,240 --> 00:01:14,400
+The reading was already over budget before the
+client sent its request.
+
+19
+00:01:14,960 --> 00:01:17,100
+What if the last marker disappears?
+
+20
+00:01:17,500 --> 00:01:22,750
+Here I have opened a measured trace with one
+use record deliberately removed.
+
+21
+00:01:22,800 --> 00:01:26,220
+Filtering for unknown isolates the affected
+request.
+
+22
+00:01:26,220 --> 00:01:30,350
+Without a consumption timestamp, its age stays
+unknown.
+
+23
+00:01:30,960 --> 00:01:33,140
+Now for a build comparison.
+
+24
+00:01:33,140 --> 00:01:36,600
+The absolute budget is 50 milliseconds, with a
+separate two-millisecond limit
+
+25
+00:01:36,600 --> 00:01:40,720
+on how much older a matched sample may become.
+
+26
+00:01:41,350 --> 00:01:44,150
+These are two separately compiled Linux
+builds.
+
+27
+00:01:44,150 --> 00:01:47,700
+The candidate adds a six-millisecond wait
+before consumption.
+
+28
+00:01:47,700 --> 00:01:50,490
+Both builds satisfy the absolute limit.
+
+29
+00:01:50,680 --> 00:01:53,720
+The paired gate still exits one.
+
+30
+00:01:53,900 --> 00:01:56,550
+The recorded ages show the increase for each
+request.
+
+31
+00:01:56,800 --> 00:02:01,400
+A different input adds a second send that
+names a conflicting sample.
+
+32
+00:02:01,620 --> 00:02:05,020
+Here is the extra line. The gate exits three.
+
+33
+00:02:05,360 --> 00:02:10,000
+The other request still has a supported
+failure, and the report preserves that
+finding.
+
+34
+00:02:10,340 --> 00:02:14,600
+For the QNX integration, these are actual
+thread records
+
+35
+00:02:14,600 --> 00:02:18,350
+from an independently published QNX 8.0.0
+virtual machine capture.
+
+36
+00:02:18,350 --> 00:02:22,500
+The host decoder identifies 25 records across
+13 threads.
+
+37
+00:02:22,660 --> 00:02:26,950
+This excerpt has no application markers, so it
+cannot supply a sample age.
+
+38
+00:02:27,200 --> 00:02:31,600
+The automated checks replay the archived
+results and exercise the dashboard controls.
+
+39
+00:02:32,000 --> 00:02:34,340
+Synthetic fixtures test the marker join.
+
+40
+00:02:34,340 --> 00:02:37,690
+The native adapter still needs a licensed
+target run.
+
+41
+00:02:37,700 --> 00:02:40,500
+What a developer gets today is a host tool
+that shows
+
+42
+00:02:40,500 --> 00:02:44,150
+which sample regressed, and the evidence
+behind the decision.
