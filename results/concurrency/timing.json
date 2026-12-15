@@ -1,0 +1,77 @@
+{
+ "runs": [
+  {
+   "contention": false,
+   "rep": 0,
+   "markers": false,
+   "wall_ns": 14907653
+  },
+  {
+   "contention": false,
+   "rep": 0,
+   "markers": true,
+   "wall_ns": 14993576
+  },
+  {
+   "contention": false,
+   "rep": 1,
+   "markers": true,
+   "wall_ns": 14305287
+  },
+  {
+   "contention": false,
+   "rep": 1,
+   "markers": false,
+   "wall_ns": 14479836
+  },
+  {
+   "contention": false,
+   "rep": 2,
+   "markers": false,
+   "wall_ns": 14108195
+  },
+  {
+   "contention": false,
+   "rep": 2,
+   "markers": true,
+   "wall_ns": 14135206
+  },
+  {
+   "contention": true,
+   "rep": 0,
+   "markers": false,
+   "wall_ns": 17360745
+  },
+  {
+   "contention": true,
+   "rep": 0,
+   "markers": true,
+   "wall_ns": 16808502
+  },
+  {
+   "contention": true,
+   "rep": 1,
+   "markers": true,
+   "wall_ns": 19177595
+  },
+  {
+   "contention": true,
+   "rep": 1,
+   "markers": false,
+   "wall_ns": 17838818
+  },
+  {
+   "contention": true,
+   "rep": 2,
+   "markers": false,
+   "wall_ns": 16075639
+  },
+  {
+   "contention": true,
+   "rep": 2,
+   "markers": true,
+   "wall_ns": 16393459
+  }
+ ],
+ "peak_process_rss_kib": 21120
+}

@@ -1,0 +1,133 @@
+{
+  "verdict": "FAIL",
+  "contract": {
+    "streams": {
+      "1": 20000
+    },
+    "max_increase_us": 1000
+  },
+  "baseline_sha256": "f2039110c8752713ffc3830b9311d9a88af6bd30e9eb90433f66c0de64195585",
+  "current_sha256": "1f31ce0adf1afa57054bffcbbbad02c001db7357649c15f9b2f91b3500ef4c11",
+  "issues": [],
+  "cases": [
+    {
+      "stream": 1,
+      "request": 1,
+      "sample": 1,
+      "baseline_age_us": 6472.0,
+      "age_us": 10824.0,
+      "delta_us": 4352.0,
+      "verdict": "FAIL",
+      "reasons": [
+        "Paired age increase exceeded"
+      ],
+      "evidence": {
+        "sample": [
+          {
+            "line": 7,
+            "tick": "4294967312",
+            "cpu": 0
+          }
+        ],
+        "send": [
+          {
+            "line": 8,
+            "tick": "4294973456",
+            "cpu": 0
+          }
+        ],
+        "receive": [
+          {
+            "line": 11,
+            "tick": "4294973476",
+            "cpu": 1
+          }
+        ],
+        "reply": [
+          {
+            "line": 13,
+            "tick": "4294973760",
+            "cpu": 1
+          }
+        ],
+        "use": [
+          {
+            "line": 16,
+            "tick": "4294978136",
+            "cpu": 0
+          }
+        ]
+      },
+      "intervals_us": null,
+      "baseline_evidence": {
+        "sample": [
+          {
+            "line": 7,
+            "tick": "4294967312",
+            "cpu": 0
+          }
+        ],
+        "send": [
+          {
+            "line": 8,
+            "tick": "4294973456",
+            "cpu": 0
+          }
+        ],
+        "receive": [
+          {
+            "line": 11,
+            "tick": "4294973476",
+            "cpu": 1
+          }
+        ],
+        "reply": [
+          {
+            "line": 13,
+            "tick": "4294973760",
+            "cpu": 1
+          }
+        ],
+        "use": [
+          {
+            "line": 16,
+            "tick": "4294973784",
+            "cpu": 0
+          }
+        ]
+      },
+      "kernel_context": {
+        "pid": 4113,
+        "tid": 1,
+        "binding_line": 6,
+        "count": 4,
+        "events": [
+          {
+            "state": "THSEND",
+            "line": 9,
+            "cpu": 0,
+            "offset_us": 4.0
+          },
+          {
+            "state": "THREPLY",
+            "line": 10,
+            "cpu": 1,
+            "offset_us": 16.0
+          },
+          {
+            "state": "THREADY",
+            "line": 14,
+            "cpu": 1,
+            "offset_us": 308.0
+          },
+          {
+            "state": "THRUNNING",
+            "line": 15,
+            "cpu": 0,
+            "offset_us": 320.0
+          }
+        ]
+      }
+    }
+  ]
+}
